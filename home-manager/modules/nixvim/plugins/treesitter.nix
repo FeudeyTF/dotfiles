@@ -104,6 +104,7 @@ in
         c-sharp
         java
         python
+        javascript
 
       ]
       ++ lib.optional (localConfig == "") tree-sitter-dm;
