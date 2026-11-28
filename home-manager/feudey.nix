@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 let
   tvbuilder = pkgs.callPackage ../pkgs/tvbuilder { };
 
@@ -61,8 +66,18 @@ in
       __NV_PRIME_RENDER_OFFLOAD = "1";
       __VK_LAYER_NV_optimus = "NVIDIA_only";
     };
+
     saveGamesPath = "/home/feudey/VotV/Saves";
     assetsPath = "/home/feudey/VotV/Assets";
+
+    language = "ru";
+
+    GameUserSettings = lib.recursiveUpdate inputs.votv.presets.graphics.medium {
+      "/Script/Engine.GameUserSettings" = {
+        Version = 2;
+      };
+    };
+
   };
 
   programs.git = {
