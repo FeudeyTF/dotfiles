@@ -37,6 +37,14 @@
     btop
     nvitop
     nixfmt
+    (heroic.override {
+      extraPkgs =
+        pkgs': with pkgs'; [
+          gamescope
+          gamemode
+        ];
+    })
+
   ];
 
   programs.wireshark.enable = true;
