@@ -105,7 +105,7 @@ in
         java
         python
         javascript
-
+        systemverilog
       ]
       ++ lib.optional (localConfig == "") tree-sitter-dm;
 
