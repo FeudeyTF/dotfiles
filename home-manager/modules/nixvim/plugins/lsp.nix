@@ -45,6 +45,8 @@
 
       ts_ls.enable = true;
       verible.enable = true;
+      pyright.enable = true;
+      ruff.enable = true;
 
       lua_ls = {
         enable = false;
