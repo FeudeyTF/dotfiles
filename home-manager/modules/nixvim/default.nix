@@ -19,6 +19,7 @@
       ./plugins/misc.nix
       ./plugins/telescope.nix
       ./plugins/treesitter.nix
+      ./plugins/database.nix
     ];
 
     extraPackages = with pkgs; [
