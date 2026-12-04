@@ -106,6 +106,7 @@ in
         python
         javascript
         systemverilog
+        sql
       ]
       ++ lib.optional (localConfig == "") tree-sitter-dm;
 
@@ -116,4 +117,5 @@ in
   };
 
   extraConfigLua = localConfig;
+
 }
