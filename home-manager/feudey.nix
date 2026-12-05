@@ -8,6 +8,8 @@ let
   tvbuilder = pkgs.callPackage ../pkgs/tvbuilder { };
 
   quartus = pkgs.callPackage ../pkgs/quartus { };
+
+  xembedsniproxy = pkgs.callPackage ../pkgs/xembed-sni-proxy { };
 in
 {
   imports = [
@@ -53,6 +55,7 @@ in
     wmname
     tvbuilder
     quartus
+    xembedsniproxy
 
     # TODO: NO, GOD! PLEASE, NO!
     # kdePackages.plasma-workspace
