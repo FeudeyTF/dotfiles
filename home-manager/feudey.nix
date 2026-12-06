@@ -56,9 +56,6 @@ in
     tvbuilder
     quartus
     xembedsniproxy
-
-    # TODO: NO, GOD! PLEASE, NO!
-    # kdePackages.plasma-workspace
   ];
 
   programs.votv = {
