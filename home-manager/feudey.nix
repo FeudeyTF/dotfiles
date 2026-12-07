@@ -8,8 +8,6 @@ let
   tvbuilder = pkgs.callPackage ../pkgs/tvbuilder { };
 
   quartus = pkgs.callPackage ../pkgs/quartus { };
-
-  xembedsniproxy = pkgs.callPackage ../pkgs/xembed-sni-proxy { };
 in
 {
   imports = [
@@ -27,6 +25,7 @@ in
     ./modules/waybar
     ./modules/mpv.nix
     ./modules/nixvim
+    ./modules/xembed-sni-proxy
     ../modules/mc.nix
   ];
 
@@ -55,7 +54,6 @@ in
     wmname
     tvbuilder
     quartus
-    xembedsniproxy
   ];
 
   programs.votv = {
@@ -115,4 +113,5 @@ in
   };
 
   services.ssh-agent.enable = true;
+  services.xembed-proxy.enable = true;
 }
