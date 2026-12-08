@@ -14,8 +14,8 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "zapret-discord-youtube";
-  version = "1.10.3";
-  hash = "sha256-7CI4CO85Ggg0w94t3+dreWNYdIJRMTZ72PRRMmHCudk=";
+  version = "1.10.4";
+  hash = "sha256-5qKg2BvW4XcjY+Az9ocvwACcfsfBpG4I3Xh6SCPksIM=";
 
   src = fetchFromGitHub {
     owner = "Flowseal";
