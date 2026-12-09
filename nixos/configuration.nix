@@ -40,6 +40,8 @@
 
   programs.hyprland.enable = true;
 
+  nixpkgs.overlays = [ inputs.vintagestory-nix.overlays.default ];
+
   users.users.hackerman = {
     isNormalUser = true;
     extraGroups = [

@@ -8,6 +8,15 @@ let
   tvbuilder = pkgs.callPackage ../pkgs/tvbuilder { };
 
   quartus = pkgs.callPackage ../pkgs/quartus { };
+
+  # vintagestory =
+  #   inputs.vintagestory-nix.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+  #     (old: {
+  #       src = pkgs.fetchurl {
+  #         url = "";
+  #         hash = "sha256-OESqwFtV9zb83T/F+gzkH2wyP23TagbaerzXX0gR8zo=";
+  #       };
+  #     });
 in
 {
   imports = [
@@ -42,7 +51,6 @@ in
     onlyoffice-desktopeditors
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.byond.packages.${pkgs.stdenv.hostPlatform.system}.default
-    #inputs.votv.packages.${pkgs.stdenv.hostPlatform.system}.default
     termshark
     corefonts
     bluetui

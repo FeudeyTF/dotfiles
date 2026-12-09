@@ -29,6 +29,8 @@
 
   nixpkgs.config.allowUnfreePackages = [
     "discord"
+    "vintagestory"
+    "factorio-alpha"
     "discord-unwrapped"
   ];
 

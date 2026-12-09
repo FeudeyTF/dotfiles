@@ -157,6 +157,7 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
+        "vintagestory-nix": "vintagestory-nix",
         "votv": "votv",
         "zen-browser": "zen-browser"
       }
@@ -191,6 +192,26 @@
         "ref": "future-26.11",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "vintagestory-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796860742,
+        "narHash": "sha256-+8DbcW4fwBohFZ8KkMo+7yczqmSYlS428vKZbtxAJsU=",
+        "ref": "refs/heads/master",
+        "rev": "f06f48537c2f7660afda44ea27837e550b3d789d",
+        "revCount": 172,
+        "type": "git",
+        "url": "https://codeberg.org/PierreBorine/vintagestory-nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/PierreBorine/vintagestory-nix"
       }
     },
     "votv": {
