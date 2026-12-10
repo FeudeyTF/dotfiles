@@ -9,6 +9,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    minegrub-theme.url = "github:Lxtharia/minegrub-theme";
+
     vintagestory-nix = {
       url = "git+https://codeberg.org/PierreBorine/vintagestory-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,6 +46,7 @@
       byond,
       votv,
       nixvim,
+      minegrub-theme,
       ...
     }@inputs:
     {

@@ -1,18 +1,22 @@
-{ pkgs, ... }:
+{ inputs, ... }:
 {
+  imports = [
+    inputs.minegrub-theme.nixosModules.default
+  ];
+
   boot.loader = {
     grub = {
       enable = true;
       efiSupport = true;
-      splashImage = null;
       backgroundColor = null;
       devices = [ "nodev" ];
 
-      theme = (
-        pkgs.sleek-grub-theme.override {
-          withStyle = "dark";
-        }
-      );
+      minegrub-theme = {
+        enable = true;
+        splash = "100% Flakes!";
+        background = "background_options/1.8  - [Classic Minecraft].png";
+        boot-options-count = 4;
+      };
     };
   };
 
