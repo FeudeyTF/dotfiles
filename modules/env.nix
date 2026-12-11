@@ -29,7 +29,7 @@
 
   nixpkgs.config.allowUnfreePackages = [
     "discord"
-    "vintagestory"
+    "dwarf-fortress"
     "factorio-alpha"
     "discord-unwrapped"
   ];

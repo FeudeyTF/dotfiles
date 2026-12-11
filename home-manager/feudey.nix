@@ -9,6 +9,14 @@ let
 
   quartus = pkgs.callPackage ../pkgs/quartus { };
 
+  df = pkgs.dwarf-fortress-full.override {
+    dfVersion = "0.47.05";
+    enableIntro = false;
+    enableFPS = true;
+    enableSound = false;
+    theme = null;
+  };
+
   # vintagestory =
   #   inputs.vintagestory-nix.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
   #     (old: {
@@ -60,6 +68,20 @@ in
     simple-scan
     qview
     wmname
+    (df.overrideAttrs (old: {
+      passthru = old.passthru // {
+        paths = map (
+          p:
+          if p.pname == "dwarf-fortress" then
+            p.override {
+              settings.init.PRINT_MODE = "STANDARD";
+            }
+          else
+            p
+        ) old.passthru.paths;
+      };
+    }))
+
     tvbuilder
     quartus
   ];
@@ -118,6 +140,17 @@ in
         identitiesOnly = true;
       };
     };
+  };
+
+  xresources.properties = {
+    "XTerm*faceName" = "Monospace";
+    "XTerm*faceSize" = 12;
+    "XTerm*vt100.translations" = ''
+      #override \n\
+      Ctrl <Key> plus: larger-vt-font() \n\
+      Ctrl <Key> equal: larger-vt-font() \n\
+      Ctrl <Key> minus: smaller-vt-font()
+    '';
   };
 
   services.ssh-agent.enable = true;
