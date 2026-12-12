@@ -8,15 +8,6 @@ let
   tvbuilder = pkgs.callPackage ../pkgs/tvbuilder { };
 
   quartus = pkgs.callPackage ../pkgs/quartus { };
-
-  df = pkgs.dwarf-fortress-full.override {
-    dfVersion = "0.47.05";
-    enableIntro = false;
-    enableFPS = true;
-    enableSound = false;
-    theme = null;
-  };
-
   # vintagestory =
   #   inputs.vintagestory-nix.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
   #     (old: {
@@ -43,6 +34,7 @@ in
     ./modules/mpv.nix
     ./modules/nixvim
     ./modules/xembed-sni-proxy
+    ./modules/games/dwarf-fortress
     ../modules/mc.nix
   ];
 
@@ -68,23 +60,17 @@ in
     simple-scan
     qview
     wmname
-    (df.overrideAttrs (old: {
-      passthru = old.passthru // {
-        paths = map (
-          p:
-          if p.pname == "dwarf-fortress" then
-            p.override {
-              settings.init.PRINT_MODE = "STANDARD";
-            }
-          else
-            p
-        ) old.passthru.paths;
-      };
-    }))
-
     tvbuilder
     quartus
   ];
+
+  programs.dwarf-fortress = {
+    enable = true;
+
+    settings = {
+      init.PRINT_MODE = "STANDARD";
+    };
+  };
 
   programs.votv = {
     enable = true;
