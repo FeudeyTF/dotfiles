@@ -128,17 +128,6 @@ in
     };
   };
 
-  xresources.properties = {
-    "XTerm*faceName" = "Monospace";
-    "XTerm*faceSize" = 12;
-    "XTerm*vt100.translations" = ''
-      #override \n\
-      Ctrl <Key> plus: larger-vt-font() \n\
-      Ctrl <Key> equal: larger-vt-font() \n\
-      Ctrl <Key> minus: smaller-vt-font()
-    '';
-  };
-
   services.ssh-agent.enable = true;
   services.xembed-proxy.enable = true;
 }
